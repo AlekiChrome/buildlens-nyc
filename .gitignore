@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+data/raw
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+.vercel
+*.tsbuildinfo
