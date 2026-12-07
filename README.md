@@ -38,7 +38,7 @@ npm install
 npm run dev
 ```
 
-The dev server listens on port 4179. `npm test` runs the TypeScript checks and `pipeline/test_logic.py`.
+The dev server listens on port 4179 for IPv4 and IPv6. `npm test` runs the TypeScript checks and `pipeline/test_logic.py`.
 
 The map uses [OpenFreeMap](https://openfreemap.org/) positron tiles. `public/maplibre-gl-worker.mjs` is the MapLibre GL worker from the installed package, served as a static file so the map can draw in the browser.
 
