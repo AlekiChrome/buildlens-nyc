@@ -33,12 +33,14 @@ Successful Open Data responses are cached in `data/raw/`.
 
 ## Run the app
 
+Node.js 20 or newer.
+
 ```bash
 npm install
 npm run dev
 ```
 
-The dev server listens on port 4179 for IPv4 and IPv6. `npm test` runs the TypeScript checks and `pipeline/test_logic.py`.
+Open [http://localhost:4179](http://localhost:4179). The committed snapshot is enough to browse the map, profiles, analytics, and method page. `npm test` runs the TypeScript checks and `pipeline/test_logic.py`. Python 3 is only needed for tests and for refreshing the extract.
 
 The map uses [OpenFreeMap](https://openfreemap.org/) positron tiles. `public/maplibre-gl-worker.mjs` is the MapLibre GL worker from the installed package, served as a static file so the map can draw in the browser.
 
