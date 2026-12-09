@@ -7,29 +7,64 @@ BuildLens is a study tool for New York City construction filings. Search an addr
 
 The signal and the model are correlations in this extract. They are not a finding that work is unsafe, and a contractor named on a permit is not treated as the cause of a violation.
 
+## Screens
+
+Lo-fi wireframes of the four pages. They show layout and content, not final styling. Blue numbered notes explain what each part does.
+
+**Explore** (`/`): search, filters, a ranked list, and the map side by side.
+
+![Explore page wireframe](docs/wireframes/explore.svg)
+
+**Building profile** (`/building/:bin`): the delay signal and the model reading, how the building compares with its neighborhood, then the full record.
+
+![Building profile wireframe](docs/wireframes/building.svg)
+
+**Analytics** (`/analytics`): the study area as a whole.
+
+![Analytics page wireframe](docs/wireframes/analytics.svg)
+
+**Method** (`/method`): how a record becomes a score, written out.
+
+![Method page wireframe](docs/wireframes/method.svg)
+
+The drawings come from `docs/wireframes/generate.py`. To change one, edit the script and run `python3 docs/wireframes/generate.py docs/wireframes`.
+
 ## What the extract contains
 
 | Source | Dataset | Role |
 | --- | --- | --- |
 | DOB NOW: Build – Approved Permits | `rbx6-tga4` | Permits issued since 2022. This is the permit file in the committed snapshot. |
-| DOB Permit Issuance | `ipu4-2q9a` | BIS permits from 2019 through June 2020. The pipeline requests them. The committed snapshot has none: that service timed out, so there is no filing-to-issuance clock. |
+| DOB Permit Issuance | `ipu4-2q9a` | BIS permits from 2019 through June 2020, requested so the filing-to-issuance clock can be compared. If that service times out, the snapshot ships without them and `data/meta.json` says so. |
 | DOB Violations | `3h2n-5cm9` | BIS violations issued since 2021, joined onto the study buildings |
 | DOB Safety Violations | `855j-jady` | Safety violations issued since 2021 |
 | DOB Complaints Received | `eabe-havv` | Complaints entered since 2019 |
 
 ZIP codes: 10001, 10013, 11101, 11201, 11211, 11222, 10454, 10301. Names such as Williamsburg are common names for those ZIPs. A building's neighborhood is the NTA on the permit.
 
-The committed snapshot holds about 7,900 buildings, 68,000 DOB NOW permit rows, 58,000 joined violations, and 46,000 joined complaints. Permit, violation, and complaint dates in that copy run into December 2026. Rerun the pipeline to refresh it. Successful responses are cached, so a later run retries only what failed.
+A recent snapshot held about 7,900 buildings, 68,000 DOB NOW permit rows, 58,000 joined violations, and 46,000 joined complaints. Current counts and "as of" dates are in `data/meta.json`, and the site header shows the newest permit date.
 
 Records join on normalized BIN, then on a 10-digit borough-block-lot, then on house number plus a normalized street plus ZIP when that key matches one building. Personal owner names and permittee phone numbers are not requested.
 
-Refresh the files with:
+## Keeping the data fresh
+
+A GitHub Action, `.github/workflows/refresh-data.yml`, refreshes the extract every night at about 4:17 AM New York time:
+
+1. Runs `pipeline/ingest.py` with `REFRESH=1`, so every request goes back to NYC Open Data.
+2. Runs `npm test`.
+3. Runs `pipeline/check_snapshot.py`, which compares the new `data/meta.json` with the last published one. If a source's row count drops by more than 25% or an "as of" date moves backwards, the run fails and the live data stays as it was.
+4. Commits `data/*.json` if anything changed. The hosting platform redeploys from that commit.
+
+To refresh on demand, open **Actions → Refresh data → Run workflow** on GitHub. After a refresh, run `git pull` to bring the new data to your machine.
+
+The workflow reads an NYC Open Data app token from the repository secret `SODA_APP_TOKEN`. Requests without a token are throttled much harder. Create one under Developer Settings on your data.cityofnewyork.us profile (an App Token, not an API key).
+
+To refresh locally instead:
 
 ```bash
-python3 pipeline/ingest.py
+REFRESH=1 SODA_APP_TOKEN=your-token python3 pipeline/ingest.py
 ```
 
-Successful Open Data responses are cached in `data/raw/`.
+Both variables are optional. Without `REFRESH`, successful responses cached in `data/raw/` are reused, so a rerun only retries what failed.
 
 ## Run the app
 
@@ -40,9 +75,17 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:4179](http://localhost:4179). If that does not connect, open [http://127.0.0.1:4179](http://127.0.0.1:4179). The committed snapshot is enough to browse the map, profiles, analytics, and method page. `npm test` runs the TypeScript checks and `pipeline/test_logic.py`. Python 3 is only needed for tests and for refreshing the extract.
+Open [http://localhost:4179](http://localhost:4179). The committed snapshot is enough to browse the map, profiles, analytics, and method page. `npm test` runs the TypeScript checks and `pipeline/test_logic.py`. Python 3 is only needed for tests and for refreshing the extract.
+
+If the terminal says `Ready` but the page will not load, and no `Compiling /` line appears when you open it, something on your machine is blocking local connections. A VPN is the usual cause: disconnect it, or allow local network access in its settings. Then try [http://127.0.0.1:4179](http://127.0.0.1:4179).
 
 The map uses [OpenFreeMap](https://openfreemap.org/) positron tiles. `public/maplibre-gl-worker.mjs` is the MapLibre GL worker from the installed package, served as a static file so the map can draw in the browser.
+
+## Deploy
+
+The app deploys to Vercel with default Next.js settings and no environment variables. Import the GitHub repository and deploy. Every push to `main`, including the nightly data commits, redeploys the site.
+
+`lib/store.ts` reads `data/*.json` at runtime, so `next.config.ts` lists those files under `outputFileTracingIncludes`. Without that, the server routes would deploy without their data.
 
 ## API
 

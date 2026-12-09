@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1730" viewBox="0 0 1200 1730" role="img">
+<title>BuildLens NYC wireframe: Building profile</title>
+<rect width="1200" height="1730" fill="#fbfbf8"/>
+<rect x="20" y="20" width="1160" height="1520" rx="12" fill="white" stroke="#2f2f2f" stroke-width="2"/>
+<line x1="20" y1="62" x2="1180" y2="62" stroke="#2f2f2f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="46" cy="41" r="6" fill="#e0e0e0" stroke="#8a8a8a"/>
+<circle cx="66" cy="41" r="6" fill="#e0e0e0" stroke="#8a8a8a"/>
+<circle cx="86" cy="41" r="6" fill="#e0e0e0" stroke="#8a8a8a"/>
+<rect x="130" y="30" width="560" height="22" rx="11" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<text x="146" y="46" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#666" text-anchor="start">buildlens.nyc/building/3002558</text>
+<text x="52" y="104" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="22" font-weight="bold" fill="#2f2f2f" text-anchor="start">BuildLens</text>
+<text x="160" y="104" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#8a8a8a" text-anchor="start">NYC</text>
+<text x="880" y="103" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#2f2f2f" text-anchor="start">Explore</text>
+<line x1="880" y1="112" x2="939.5" y2="112" stroke="#2f2f2f" stroke-width="2.5" stroke-linecap="round"/>
+<text x="985" y="103" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="normal" fill="#2f2f2f" text-anchor="start">Analytics</text>
+<text x="1090" y="103" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="normal" fill="#2f2f2f" text-anchor="start">Method</text>
+<line x1="20" y1="128" x2="1180" y2="128" stroke="#d9d9d9" stroke-width="1.5" stroke-linecap="round"/>
+<text x="52" y="184" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="32" font-weight="bold" fill="#2f2f2f" text-anchor="start">210 Joralemon Street</text>
+<rect x="1010" y="160" width="138" height="26" rx="13" fill="#cfcfcf" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="1079.0" y="178" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="bold" fill="#2f2f2f" text-anchor="middle">High signal</text>
+<text x="52" y="222" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">BIN</text>
+<rect x="52" y="232" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<text x="252" y="222" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">BBL</text>
+<rect x="252" y="232" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<text x="452" y="222" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Use</text>
+<rect x="452" y="232" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<text x="652" y="222" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Building type</text>
+<rect x="652" y="232" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<circle cx="986" cy="173" r="13" fill="#2a6fdb"/>
+<text x="986" y="178" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">1</text>
+<rect x="52" y="270" width="540" height="330" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="70" y="300" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" font-weight="bold" fill="#2f2f2f" text-anchor="start">Delay signal</text>
+<text x="70" y="350" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="54" font-weight="bold" fill="#2f2f2f" text-anchor="start">72</text>
+<text x="160" y="345" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16" font-weight="normal" fill="#666" text-anchor="start">of 100 · High</text>
+<text x="70" y="399" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#2f2f2f" text-anchor="start">Open violations</text>
+<rect x="240" y="386" width="320" height="16" rx="8" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="240" y="386" width="220" height="16" rx="8" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+<text x="70" y="439" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#2f2f2f" text-anchor="start">Complaints</text>
+<rect x="240" y="426" width="320" height="16" rx="8" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="240" y="426" width="140" height="16" rx="8" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+<text x="70" y="479" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#2f2f2f" text-anchor="start">Permit load</text>
+<rect x="240" y="466" width="320" height="16" rx="8" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="240" y="466" width="180" height="16" rx="8" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+<text x="70" y="519" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#2f2f2f" text-anchor="start">Issuance drag</text>
+<rect x="240" y="506" width="320" height="16" rx="8" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="240" y="506" width="8" height="16" rx="8" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+<text x="70" y="559" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#2f2f2f" text-anchor="start">Nearby activity</text>
+<rect x="240" y="546" width="320" height="16" rx="8" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="240" y="546" width="110" height="16" rx="8" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+<circle cx="575" cy="300" r="13" fill="#2a6fdb"/>
+<text x="575" y="305" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">2</text>
+<rect x="608" y="270" width="540" height="330" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="626" y="300" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" font-weight="bold" fill="#2f2f2f" text-anchor="start">Unresolved-violation model</text>
+<text x="626" y="350" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="54" font-weight="bold" fill="#2f2f2f" text-anchor="start">81%</text>
+<rect x="740" y="330" width="300" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<text x="626" y="392" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#2f2f2f" text-anchor="start">Largest feature contributions</text>
+<rect x="626" y="414" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="960" y1="406" x2="960" y2="432" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="960" y="410" width="160.0" height="16" rx="3" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+<rect x="626" y="448" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="960" y1="440" x2="960" y2="466" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="960" y="444" width="120.0" height="16" rx="3" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+<rect x="626" y="482" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="960" y1="474" x2="960" y2="500" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="850" y="478" width="88.0" height="16" rx="3" fill="#d0d0d0" stroke="none" stroke-width="1.5"/>
+<rect x="626" y="516" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="960" y1="508" x2="960" y2="534" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="960" y="512" width="64.0" height="16" rx="3" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+<rect x="626" y="550" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="960" y1="542" x2="960" y2="568" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="900" y="546" width="48.0" height="16" rx="3" fill="#d0d0d0" stroke="none" stroke-width="1.5"/>
+<circle cx="1130" cy="300" r="13" fill="#2a6fdb"/>
+<text x="1130" y="305" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">3</text>
+<rect x="52" y="620" width="1096" height="200" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="70" y="650" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" font-weight="bold" fill="#2f2f2f" text-anchor="start">Against &lt;NTA name&gt;</text>
+<text x="70" y="690" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Delay signal</text>
+<text x="70" y="724" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="26" font-weight="bold" fill="#2f2f2f" text-anchor="start">00</text>
+<rect x="120" y="712" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<text x="338" y="690" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Median days, filing to issuance</text>
+<text x="338" y="724" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="26" font-weight="bold" fill="#2f2f2f" text-anchor="start">00</text>
+<rect x="388" y="712" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<text x="606" y="690" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Complaints in the extract</text>
+<text x="606" y="724" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="26" font-weight="bold" fill="#2f2f2f" text-anchor="start">00</text>
+<rect x="656" y="712" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<text x="874" y="690" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Share with an open violation</text>
+<text x="874" y="724" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="26" font-weight="bold" fill="#2f2f2f" text-anchor="start">00</text>
+<rect x="924" y="712" width="150" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<text x="70" y="768" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#2f2f2f" text-anchor="start">Similar files in the same NTA</text>
+<rect x="70" y="780" width="250" height="28" rx="14" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="338" y="780" width="250" height="28" rx="14" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="606" y="780" width="250" height="28" rx="14" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="874" y="780" width="250" height="28" rx="14" fill="#efefef" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="52" y="840" width="1096" height="150" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="70" y="870" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" font-weight="bold" fill="#2f2f2f" text-anchor="start">Permit timeline</text>
+<line x1="80" y1="920" x2="1110" y2="920" stroke="#2f2f2f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="110" cy="920" r="8" fill="#9a9a9a" stroke="#2f2f2f" stroke-width="1.5"/>
+<circle cx="190" cy="920" r="8" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<circle cx="260" cy="920" r="8" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<circle cx="420" cy="920" r="8" fill="#9a9a9a" stroke="#2f2f2f" stroke-width="1.5"/>
+<circle cx="470" cy="920" r="8" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<circle cx="610" cy="920" r="8" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<circle cx="760" cy="920" r="8" fill="#9a9a9a" stroke="#2f2f2f" stroke-width="1.5"/>
+<circle cx="820" cy="920" r="8" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<circle cx="960" cy="920" r="8" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<circle cx="1060" cy="920" r="8" fill="#9a9a9a" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="80" y="960" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#666" text-anchor="start">2022</text>
+<text x="1110" y="960" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#666" text-anchor="end">2026</text>
+<text x="1130" y="872" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#666" text-anchor="end">Showing the 40 most recent</text>
+<rect x="52" y="1010" width="540" height="250" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="70" y="1040" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" font-weight="bold" fill="#2f2f2f" text-anchor="start">Violations</text>
+<rect x="70" y="1056" width="110" height="36" rx="6" fill="#2f2f2f" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="125.0" y="1079.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">Open (n)</text>
+<rect x="190" y="1056" width="230" height="36" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="305.0" y="1079.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#2f2f2f" text-anchor="middle">Closed or unspecified (n)</text>
+<line x1="70" y1="1102" x2="574" y2="1102" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="70" y="1112" width="90" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="180" y="1112" width="300" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="70" y1="1136" x2="574" y2="1136" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="70" y="1146" width="90" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="180" y="1146" width="270" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="70" y1="1170" x2="574" y2="1170" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="70" y="1180" width="90" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="180" y="1180" width="240" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="70" y1="1204" x2="574" y2="1204" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="70" y="1214" width="90" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="180" y="1214" width="210" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="1010" width="540" height="250" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="626" y="1040" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" font-weight="bold" fill="#2f2f2f" text-anchor="start">Complaints and inspections</text>
+<text x="626" y="1074" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Entered</text>
+<text x="728" y="1074" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Category</text>
+<text x="830" y="1074" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Status</text>
+<text x="932" y="1074" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Inspected</text>
+<text x="1034" y="1074" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="#8a8a8a" text-anchor="start">Disposition</text>
+<line x1="626" y1="1088" x2="1130" y2="1088" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="626" y="1096" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="728" y="1096" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="830" y="1096" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="932" y="1096" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="1034" y="1096" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="626" y1="1118" x2="1130" y2="1118" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="626" y="1126" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="728" y="1126" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="830" y="1126" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="932" y="1126" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="1034" y="1126" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="626" y1="1148" x2="1130" y2="1148" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="626" y="1156" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="728" y="1156" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="830" y="1156" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="932" y="1156" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="1034" y="1156" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="626" y1="1178" x2="1130" y2="1178" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="626" y="1186" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="728" y="1186" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="830" y="1186" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="932" y="1186" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="1034" y="1186" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<line x1="626" y1="1208" x2="1130" y2="1208" stroke="#d9d9d9" stroke-width="1" stroke-linecap="round"/>
+<rect x="626" y="1216" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="728" y="1216" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="830" y="1216" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="932" y="1216" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="1034" y="1216" width="70" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<circle cx="1130" cy="1040" r="13" fill="#2a6fdb"/>
+<text x="1130" y="1045" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">4</text>
+<rect x="52" y="1280" width="1096" height="180" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="70" y="1310" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" font-weight="bold" fill="#2f2f2f" text-anchor="start">Nearby construction</text>
+<rect x="820" y="1290" width="72" height="30" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="856.0" y="1310.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#2f2f2f" text-anchor="middle">100 m</text>
+<rect x="900" y="1290" width="72" height="30" rx="6" fill="#2f2f2f" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="936.0" y="1310.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">200 m</text>
+<rect x="980" y="1290" width="72" height="30" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="1016.0" y="1310.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#2f2f2f" text-anchor="middle">400 m</text>
+<rect x="1060" y="1290" width="72" height="30" rx="6" fill="white" stroke="#2f2f2f" stroke-width="1.5"/>
+<text x="1096.0" y="1310.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#2f2f2f" text-anchor="middle">800 m</text>
+<rect x="70" y="1336" width="344" height="104" rx="6" fill="white" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="86" y="1356" width="200" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="86" y="1370" width="300" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="86" y="1384" width="260" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="86" y="1398" width="140" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="432" y="1336" width="344" height="104" rx="6" fill="white" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="448" y="1356" width="200" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="448" y="1370" width="300" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="448" y="1384" width="260" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="448" y="1398" width="140" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="794" y="1336" width="344" height="104" rx="6" fill="white" stroke="#d9d9d9" stroke-width="1.5"/>
+<rect x="810" y="1356" width="200" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="810" y="1370" width="300" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="810" y="1384" width="260" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<rect x="810" y="1398" width="140" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<circle cx="800" cy="1305" r="13" fill="#2a6fdb"/>
+<text x="800" y="1310" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">5</text>
+<line x1="20" y1="1480" x2="1180" y2="1480" stroke="#d9d9d9" stroke-width="1.5" stroke-linecap="round"/>
+<text x="52" y="1510" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#2f2f2f" text-anchor="start">BuildLens NYC</text>
+<rect x="52" y="1522" width="420" height="8" rx="4" fill="#d9d9d9" stroke="none" stroke-width="1.5"/>
+<text x="1148" y="1510" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#666" text-anchor="end">Snapshot &lt;date&gt; · permits through the extract</text>
+<text x="52" y="1580" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#2a6fdb" text-anchor="start">Notes</text>
+<circle cx="62" cy="1601" r="10" fill="#2a6fdb"/>
+<text x="62" y="1606" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">1</text>
+<text x="82" y="1606" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#333" text-anchor="start">Signal band badge. The band, not the raw score, sets the shade.</text>
+<circle cx="62" cy="1625" r="10" fill="#2a6fdb"/>
+<text x="62" y="1630" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">2</text>
+<text x="82" y="1630" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#333" text-anchor="start">Five capped parts that add up to the score. Caps are listed on Method.</text>
+<circle cx="62" cy="1649" r="10" fill="#2a6fdb"/>
+<text x="62" y="1654" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">3</text>
+<text x="82" y="1654" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#333" text-anchor="start">Probability of an open violation. Its features never include violation counts.</text>
+<circle cx="62" cy="1673" r="10" fill="#2a6fdb"/>
+<text x="62" y="1678" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">4</text>
+<text x="82" y="1678" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#333" text-anchor="start">A complaint is an allegation, not a finding. The table shows disposition.</text>
+<circle cx="62" cy="1697" r="10" fill="#2a6fdb"/>
+<text x="62" y="1702" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">5</text>
+<text x="82" y="1702" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="normal" fill="#333" text-anchor="start">Radius links change only this list. The signal always uses 200 m.</text>
+</svg>
