@@ -8,7 +8,16 @@ import { SiteFooter } from "@/components/site-footer"
 import { ShowMore } from "@/components/show-more"
 import { SiteHeader } from "@/components/site-header"
 import { Badge } from "@/components/ui/badge"
-import { bandTone, formatDate, formatDollars, formatPercent, humanToken, residentialLabel } from "@/lib/format"
+import {
+  bandTone,
+  formatDate,
+  formatDollars,
+  formatPercent,
+  hearingLabel,
+  humanToken,
+  readableText,
+  residentialLabel,
+} from "@/lib/format"
 import { complaintCategory, dispositionText, jobLabel, workLabel } from "@/lib/labels"
 import { cleanRadius, nearbyBuildings, RADIUS_CHOICES, windowCount } from "@/lib/queries"
 import { extractReady, getStore } from "@/lib/store"
@@ -558,7 +567,7 @@ function PermitItem({ permit }: { permit: Permit }) {
         {permit.expires ? ` · expires ${formatDate(permit.expires)}` : ""}
         {permit.job ? ` · job ${permit.job}` : ""}
       </p>
-      {permit.summary ? <p className="text-sm">{permit.summary}</p> : null}
+      {permit.summary ? <p className="text-sm">{readableText(permit.summary)}</p> : null}
     </li>
   )
 }
@@ -583,7 +592,7 @@ function ViolationGroup({ title, items, initial, empty }: { title: string; items
                 {item.type || item.category || "Type not listed"} · {item.status}
                 {item.number ? ` · ${item.number}` : ""}
               </p>
-              {item.summary ? <p className="mt-1">{item.summary}</p> : null}
+              {item.summary ? <p className="mt-1">{readableText(item.summary)}</p> : null}
             </li>
           ))}
           </ShowMore>
@@ -595,6 +604,7 @@ function ViolationGroup({ title, items, initial, empty }: { title: string; items
 }
 
 function EcbGroup({ title, items, initial, empty }: { title: string; items: EcbSummons[]; initial: number; empty: string }) {
+  const today = new Date().toISOString().slice(0, 10)
   return (
     <div className="mt-4">
       <h3 className="text-sm font-medium">
@@ -608,12 +618,17 @@ function EcbGroup({ title, items, initial, empty }: { title: string; items: EcbS
           {items.slice(0, 20).map((item, index) => (
             <li key={`${item.number}-${index}`} className="rounded-xl bg-[#faf7f0] px-3 py-2 text-sm ring-1 ring-[#e7e0d2]">
               <p className="font-medium">
-                {formatDate(item.issued)} · {item.severityClass || "Class not listed"} · {item.type || "Type not listed"}
+                {formatDate(item.issued)} · {item.severityClass || "Class not listed"}
+                {item.type && item.type !== "Unknown" ? ` · ${item.type}` : ""}
               </p>
               <p className="text-[#5e574c]">
                 {item.status}
-                {item.hearingStatus ? ` · Hearing ${humanToken(item.hearingStatus).toLowerCase()}` : ""}
-                {item.open && item.hearing ? ` · Hearing date ${formatDate(item.hearing)}` : ""}
+                {item.hearingStatus ? ` · Hearing ${hearingLabel(item.hearingStatus)}` : ""}
+                {item.open && item.hearing
+                  ? item.hearing < today
+                    ? ` · Hearing was ${formatDate(item.hearing)}`
+                    : ` · Hearing on ${formatDate(item.hearing)}`
+                  : ""}
                 {item.number ? ` · ${item.number}` : ""}
               </p>
               <p className="text-[#5e574c]">
@@ -623,10 +638,10 @@ function EcbGroup({ title, items, initial, empty }: { title: string; items: EcbS
                 <p className="text-[#5e574c]">
                   {item.infraction ? `Infraction ${item.infraction}` : ""}
                   {item.infraction && item.law ? " · " : ""}
-                  {item.law}
+                  {readableText(item.law)}
                 </p>
               ) : null}
-              {item.summary ? <p className="mt-1">{item.summary}</p> : null}
+              {item.summary ? <p className="mt-1">{readableText(item.summary)}</p> : null}
               {item.dobViolation ? (
                 <p className="mt-1 text-xs text-[#5e574c]">
                   Also issued as DOB violation {item.dobViolation}
