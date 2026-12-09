@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { Metadata } from "next"
+import { ChevronDown } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { MapView } from "@/components/map-view"
@@ -224,13 +225,19 @@ function FilterSelect({
   return (
     <label className="block text-xs text-[#5e574c]">
       {label}
-      <select
-        name={name}
-        defaultValue={defaultValue}
-        className="mt-1 h-10 w-full rounded-lg border border-[#d9d1c3] bg-white px-2 text-sm text-[#1c1915]"
-      >
-        {children}
-      </select>
+      <span className="relative mt-1 block">
+        <select
+          name={name}
+          defaultValue={defaultValue}
+          className="h-10 w-full appearance-none rounded-lg border border-[#d9d1c3] bg-white pr-10 pl-2 text-sm text-[#1c1915]"
+        >
+          {children}
+        </select>
+        <ChevronDown
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[#1c1915]"
+        />
+      </span>
     </label>
   )
 }
