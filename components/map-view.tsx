@@ -6,6 +6,9 @@ import "maplibre-gl/dist/maplibre-gl.css"
 
 import type { MapPoint } from "@/lib/types"
 
+// One ramp for dots and clusters, so a color means the same signal everywhere.
+const SIGNAL_RAMP = [0, "#6f8f8b", 25, "#c6a15b", 50, "#d85a2a", 75, "#8d3418"] as const
+
 export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBin?: string }) {
   const ref = useRef<HTMLDivElement>(null)
 
@@ -35,6 +38,7 @@ export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBi
           cluster: points.length > 40,
           clusterRadius: 42,
           clusterMaxZoom: 14,
+          clusterProperties: { riskSum: ["+", ["get", "risk"]] },
           data: {
             type: "FeatureCollection",
             features: points.map((point) => ({
@@ -55,9 +59,17 @@ export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBi
           source: "buildings",
           filter: ["has", "point_count"],
           paint: {
-            "circle-color": "#1e2a32",
+            // Average delay signal of the buildings in the cluster.
+            "circle-color": [
+              "interpolate",
+              ["linear"],
+              ["/", ["get", "riskSum"], ["get", "point_count"]],
+              ...SIGNAL_RAMP,
+            ],
             "circle-radius": ["step", ["get", "point_count"], 14, 25, 18, 80, 24],
-            "circle-opacity": 0.9,
+            "circle-opacity": 0.92,
+            "circle-stroke-width": 1.5,
+            "circle-stroke-color": "#faf7f0",
           },
         })
         map.addLayer({
@@ -70,7 +82,10 @@ export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBi
             "text-font": ["Noto Sans Regular"],
             "text-size": 11,
           },
-          paint: { "text-color": "#f6f1e6" },
+          paint: {
+            // Dark numbers on the lighter low-signal colors, light numbers on the darker ones.
+            "text-color": ["case", ["<", ["/", ["get", "riskSum"], ["get", "point_count"]], 40], "#1c1915", "#faf7f0"],
+          },
         })
         map.addLayer({
           id: "unclustered",
@@ -78,19 +93,7 @@ export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBi
           source: "buildings",
           filter: ["!", ["has", "point_count"]],
           paint: {
-            "circle-color": [
-              "interpolate",
-              ["linear"],
-              ["get", "risk"],
-              0,
-              "#6f8f8b",
-              25,
-              "#c6a15b",
-              50,
-              "#d85a2a",
-              75,
-              "#8d3418",
-            ],
+            "circle-color": ["interpolate", ["linear"], ["get", "risk"], ...SIGNAL_RAMP],
             "circle-radius": ["case", ["==", ["get", "bin"], focusBin], 8, 5.5],
             "circle-stroke-width": ["case", ["==", ["get", "bin"], focusBin], 2.5, 1],
             "circle-stroke-color": "#1c1915",
@@ -142,8 +145,16 @@ export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBi
         }
 
         if (points.length) {
+          // St. George sits far southwest of the other study ZIPs, and fitting it in
+          // pulls most of New Jersey into view. Frame the rest of the city first; the
+          // Staten Island cluster is one zoom out, and a Staten Island filter frames it alone.
+          const framed = focusBin
+            ? points
+            : points.some((point) => point.borough !== "Staten Island")
+              ? points.filter((point) => point.borough !== "Staten Island")
+              : points
           const bounds = new maplibregl.LngLatBounds()
-          for (const point of points) bounds.extend([point.lng, point.lat])
+          for (const point of framed) bounds.extend([point.lng, point.lat])
           map.fitBounds(bounds, { padding: 40, maxZoom: focusBin ? 15 : 13, duration: 0 })
         }
       })
@@ -161,8 +172,12 @@ export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBi
       <div ref={ref} className="h-full min-h-80 w-full" />
       <div className="pointer-events-none absolute top-3 left-3 rounded-lg bg-[#faf7f0]/95 px-3 py-2 text-xs text-[#1c1915] shadow-sm">
         <span className="mr-2">Delay signal</span>
-        <span className="inline-block h-2 w-20 rounded-full bg-gradient-to-r from-[#6f8f8b] via-[#d85a2a] to-[#8d3418] align-middle" />
+        <span
+          className="inline-block h-2 w-20 rounded-full align-middle"
+          style={{ background: "linear-gradient(to right, #6f8f8b, #c6a15b, #d85a2a, #8d3418)" }}
+        />
         <span className="ml-2 text-[#5e574c]">quiet to high</span>
+        <span className="mt-1 block text-[#5e574c]">Numbered circles show their buildings&apos; average.</span>
       </div>
       {points.length === 0 ? (
         <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-[#5e574c]">
