@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { MapView } from "@/components/map-view"
 import { MissingExtract } from "@/components/missing-extract"
 import { SiteFooter } from "@/components/site-footer"
+import { ShowMore } from "@/components/show-more"
 import { SiteHeader } from "@/components/site-header"
 import { Badge } from "@/components/ui/badge"
 import { bandTone, formatDate, formatDollars, formatPercent, humanToken, residentialLabel } from "@/lib/format"
@@ -89,6 +90,15 @@ export default async function BuildingPage({
   const openEcb = ecb.filter((item) => item.open)
   const resolvedEcb = ecb.filter((item) => !item.open)
   const ecbBalance = openEcb.reduce((sum, item) => sum + Math.max(item.balanceDue ?? 0, 0), 0)
+  const openComplaints = complaints.filter((item) => item.open).length
+  const jumpLinks = [
+    { href: "#signal", label: "Signal" },
+    { href: "#violations", label: `Violations · ${violations.length}` },
+    { href: "#ecb", label: ecbInSnapshot ? `ECB · ${ecb.length}` : "ECB" },
+    { href: "#complaints", label: `Complaints · ${complaints.length}` },
+    { href: "#permits", label: `Permits · ${permits.length}` },
+    { href: "#nearby", label: "Nearby" },
+  ]
 
   return (
     <>
@@ -107,18 +117,63 @@ export default async function BuildingPage({
               {building.borough}
               {building.zip ? ` ${building.zip}` : ""} · {building.nta}
               {building.communityBoard ? ` · ${building.communityBoard}` : ""}
+              {building.residential != null ? ` · ${residentialLabel(building.residential)}` : ""}
+              {building.buildingType ? ` · ${building.buildingType}` : ""}
+            </p>
+            <p className="mt-1 font-mono text-sm text-[#5e574c]">
+              BIN {building.bin}
+              {building.bbl ? ` · BBL ${building.bbl}` : ""}
             </p>
           </div>
           <Badge className={`${bandTone(building.riskBand)} h-7 px-3 text-sm`}>{building.riskBand} signal</Badge>
         </div>
-        <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Id label="BIN" value={building.bin} />
-          <Id label="BBL" value={building.bbl || "Not listed"} />
-          <Id label="Use" value={residentialLabel(building.residential)} />
-          <Id label="Building type" value={building.buildingType || "Not listed"} />
-        </dl>
+        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Glance
+            href="#violations"
+            label="Open violations"
+            value={String(building.openViolations)}
+            detail={`${building.riskInputs.openHigh} high severity`}
+            alert={building.openViolations > 0}
+          />
+          <Glance
+            href="#ecb"
+            label="Open ECB summonses"
+            value={ecbInSnapshot ? String(openEcb.length) : "n/a"}
+            detail={ecbInSnapshot ? `${formatDollars(ecbBalance)} balance due` : "After the next data refresh"}
+            alert={openEcb.length > 0}
+          />
+          <Glance
+            href="#complaints"
+            label="Open complaints"
+            value={String(openComplaints)}
+            detail={`of ${complaints.length} in the extract`}
+            alert={false}
+          />
+          <Glance
+            href="#permits"
+            label="Permits in their window"
+            value={String(windowed.inside)}
+            detail={`of ${windowed.dated} dated permits`}
+            alert={false}
+          />
+        </div>
 
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <nav
+          aria-label="On this page"
+          className="sticky top-0 z-20 -mx-4 mt-6 border-b border-[#d9d1c3] bg-background/95 px-4 py-2 backdrop-blur"
+        >
+          <ul className="flex gap-1 overflow-x-auto text-sm">
+            {jumpLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="block whitespace-nowrap rounded-full px-3 py-1 text-[#1c1915] hover:bg-white">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div id="signal" className="mt-6 grid scroll-mt-16 gap-4 lg:grid-cols-2">
           <section className="rounded-2xl bg-[#faf7f0] p-5 ring-1 ring-[#d9d1c3]">
             <h2 className="font-heading text-2xl">Delay signal</h2>
             <p className="mt-1 text-sm text-[#5e574c]">
@@ -263,42 +318,21 @@ export default async function BuildingPage({
           </p>
         </section>
 
-        <section className="mt-8">
-          <h2 className="font-heading text-3xl">Permit timeline</h2>
-          <p className="mt-1 text-sm text-[#5e574c]">
-          {permits.length} permit rows, {building.jobs} distinct job numbers. BIS days run from filing to
-          issuance. DOB NOW rows show approval status and work type, not that filing clock. Renewals stay in
-          the list because both systems record them as their own rows.
-          </p>
-          {permits.length === 0 ? (
-            <p className="mt-3 text-sm text-[#5e574c]">No permits in the extract.</p>
-          ) : (
-            <ol className="mt-4 space-y-3 border-l border-[#d9d1c3] pl-4">
-              {permits.slice(0, 40).map((permit, index) => (
-                <PermitItem key={`${permit.job}-${permit.workType}-${permit.issued}-${index}`} permit={permit} />
-              ))}
-            </ol>
-          )}
-          {permits.length > 40 ? (
-            <p className="mt-3 text-sm text-[#5e574c]">Showing the 40 most recent of {permits.length}.</p>
-          ) : null}
-        </section>
-
-        <section className="mt-8">
+        <section id="violations" className="mt-10 scroll-mt-16">
           <h2 className="font-heading text-3xl">Violations</h2>
           <p className="mt-1 max-w-3xl text-sm text-[#5e574c]">{matchSentence("violations", building.match.violations)}</p>
           <p className="mt-1 max-w-3xl text-sm text-[#5e574c]">
             Severity is a keyword reading of the DOB text, documented on the method page. It is not DOB&apos;s
             own class. {store.meta.asOf.violations ? `Newest violation in the joined extract: ${formatDate(store.meta.asOf.violations)}.` : ""}
           </p>
-          <ViolationGroup title="Open" items={openViolations} empty="No open violation joined to this building." />
-          <ViolationGroup title="Closed or unspecified" items={closedViolations.slice(0, 12)} empty="No closed violations in the extract." />
+          <ViolationGroup title="Open" items={openViolations} initial={5} empty="No open violation joined to this building." />
+          <ViolationGroup title="Closed or unspecified" items={closedViolations.slice(0, 12)} initial={3} empty="No closed violations in the extract." />
           {closedViolations.length > 12 ? (
             <p className="mt-2 text-sm text-[#5e574c]">Showing 12 of {closedViolations.length} closed or unspecified rows.</p>
           ) : null}
         </section>
 
-        <section className="mt-8">
+        <section id="ecb" className="mt-10 scroll-mt-16">
           <h2 className="font-heading text-3xl">ECB / OATH summonses</h2>
           <p className="mt-1 max-w-3xl text-sm text-[#5e574c]">
             Summonses DOB issued that OATH (formerly the Environmental Control Board) hears and decides. Issued
@@ -322,8 +356,8 @@ export default async function BuildingPage({
                   <p className="font-heading text-2xl">{formatDollars(ecbBalance)}</p>
                 </div>
               </div>
-              <EcbGroup title="Open" items={openEcb} empty="No open ECB summons joined to this building." />
-              <EcbGroup title="Resolved" items={resolvedEcb.slice(0, 12)} empty="No resolved ECB summonses since 2021 in the extract." />
+              <EcbGroup title="Open" items={openEcb} initial={5} empty="No open ECB summons joined to this building." />
+              <EcbGroup title="Resolved" items={resolvedEcb.slice(0, 12)} initial={3} empty="No resolved ECB summonses since 2021 in the extract." />
               {resolvedEcb.length > 12 ? (
                 <p className="mt-2 text-sm text-[#5e574c]">Showing 12 of {resolvedEcb.length} resolved summonses.</p>
               ) : null}
@@ -331,7 +365,7 @@ export default async function BuildingPage({
           )}
         </section>
 
-        <section className="mt-8">
+        <section id="complaints" className="mt-10 scroll-mt-16">
           <h2 className="font-heading text-3xl">Complaints and inspections</h2>
           <p className="mt-1 max-w-3xl text-sm text-[#5e574c]">
             {matchSentence("complaints", building.match.complaints)} A complaint is an allegation. The
@@ -353,9 +387,11 @@ export default async function BuildingPage({
                   </tr>
                 </thead>
                 <tbody>
-                  {complaints.slice(0, 25).map((complaint) => (
-                    <ComplaintRow key={complaint.number || `${complaint.entered}-${complaint.category}`} complaint={complaint} />
-                  ))}
+                  <ShowMore as="rows" colSpan={5} initial={8} noun="complaints" one="complaint">
+                    {complaints.slice(0, 25).map((complaint) => (
+                      <ComplaintRow key={complaint.number || `${complaint.entered}-${complaint.category}`} complaint={complaint} />
+                    ))}
+                  </ShowMore>
                 </tbody>
               </table>
             </div>
@@ -365,7 +401,30 @@ export default async function BuildingPage({
           ) : null}
         </section>
 
-        <section className="mt-8">
+        <section id="permits" className="mt-10 scroll-mt-16">
+          <h2 className="font-heading text-3xl">Permit timeline</h2>
+          <p className="mt-1 text-sm text-[#5e574c]">
+          {permits.length} permit rows, {building.jobs} distinct job numbers. BIS days run from filing to
+          issuance. DOB NOW rows show approval status and work type, not that filing clock. Renewals stay in
+          the list because both systems record them as their own rows.
+          </p>
+          {permits.length === 0 ? (
+            <p className="mt-3 text-sm text-[#5e574c]">No permits in the extract.</p>
+          ) : (
+            <ol className="mt-4 space-y-3 border-l border-[#d9d1c3] pl-4">
+              <ShowMore initial={8} noun="permits" one="permit">
+                {permits.slice(0, 40).map((permit, index) => (
+                  <PermitItem key={`${permit.job}-${permit.workType}-${permit.issued}-${index}`} permit={permit} />
+                ))}
+              </ShowMore>
+            </ol>
+          )}
+          {permits.length > 40 ? (
+            <p className="mt-3 text-sm text-[#5e574c]">Showing the 40 most recent of {permits.length}.</p>
+          ) : null}
+        </section>
+
+        <section id="nearby" className="mt-10 scroll-mt-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="font-heading text-3xl">Nearby construction</h2>
@@ -418,12 +477,25 @@ export default async function BuildingPage({
   )
 }
 
-function Id({ label, value }: { label: string; value: string }) {
+function Glance({
+  href,
+  label,
+  value,
+  detail,
+  alert,
+}: {
+  href: string
+  label: string
+  value: string
+  detail: string
+  alert: boolean
+}) {
   return (
-    <div className="rounded-xl bg-[#faf7f0] px-3 py-2 ring-1 ring-[#d9d1c3]">
-      <dt className="text-xs text-[#5e574c]">{label}</dt>
-      <dd className="font-mono text-sm">{value}</dd>
-    </div>
+    <a href={href} className="block rounded-xl bg-[#faf7f0] px-4 py-3 ring-1 ring-[#d9d1c3] hover:bg-white">
+      <span className="block text-xs text-[#5e574c]">{label}</span>
+      <span className={`block font-heading text-3xl leading-tight ${alert ? "text-[#8d3418]" : "text-[#1c1915]"}`}>{value}</span>
+      <span className="block text-xs text-[#5e574c]">{detail}</span>
+    </a>
   )
 }
 
@@ -491,7 +563,7 @@ function PermitItem({ permit }: { permit: Permit }) {
   )
 }
 
-function ViolationGroup({ title, items, empty }: { title: string; items: Violation[]; empty: string }) {
+function ViolationGroup({ title, items, initial, empty }: { title: string; items: Violation[]; initial: number; empty: string }) {
   return (
     <div className="mt-4">
       <h3 className="text-sm font-medium">
@@ -501,6 +573,7 @@ function ViolationGroup({ title, items, empty }: { title: string; items: Violati
         <p className="mt-2 text-sm text-[#5e574c]">{empty}</p>
       ) : (
         <ul className="mt-2 space-y-2">
+          <ShowMore initial={initial} noun="violations" one="violation">
           {items.slice(0, 20).map((item, index) => (
             <li key={`${item.number}-${index}`} className="rounded-xl bg-[#faf7f0] px-3 py-2 text-sm ring-1 ring-[#e7e0d2]">
               <p className="font-medium">
@@ -513,13 +586,15 @@ function ViolationGroup({ title, items, empty }: { title: string; items: Violati
               {item.summary ? <p className="mt-1">{item.summary}</p> : null}
             </li>
           ))}
+          </ShowMore>
         </ul>
       )}
+      {items.length > 20 ? <p className="mt-2 text-sm text-[#5e574c]">The 20 most recent of {items.length} are listed.</p> : null}
     </div>
   )
 }
 
-function EcbGroup({ title, items, empty }: { title: string; items: EcbSummons[]; empty: string }) {
+function EcbGroup({ title, items, initial, empty }: { title: string; items: EcbSummons[]; initial: number; empty: string }) {
   return (
     <div className="mt-4">
       <h3 className="text-sm font-medium">
@@ -529,6 +604,7 @@ function EcbGroup({ title, items, empty }: { title: string; items: EcbSummons[];
         <p className="mt-2 text-sm text-[#5e574c]">{empty}</p>
       ) : (
         <ul className="mt-2 space-y-2">
+          <ShowMore initial={initial} noun="summonses" one="summons">
           {items.slice(0, 20).map((item, index) => (
             <li key={`${item.number}-${index}`} className="rounded-xl bg-[#faf7f0] px-3 py-2 text-sm ring-1 ring-[#e7e0d2]">
               <p className="font-medium">
@@ -559,8 +635,10 @@ function EcbGroup({ title, items, empty }: { title: string; items: EcbSummons[];
               ) : null}
             </li>
           ))}
+          </ShowMore>
         </ul>
       )}
+      {items.length > 20 ? <p className="mt-2 text-sm text-[#5e574c]">The 20 most recent of {items.length} are listed.</p> : null}
     </div>
   )
 }
