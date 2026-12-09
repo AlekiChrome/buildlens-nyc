@@ -91,7 +91,7 @@ export default async function HomePage({
           ))}
         </ul>
 
-        <form action="/" className="mt-6 grid gap-3 rounded-2xl bg-[#faf7f0] p-3 ring-1 ring-[#d9d1c3] md:grid-cols-[1.4fr_repeat(4,minmax(0,0.7fr))_auto]">
+        <form action="/" className="mt-6 grid gap-3 rounded-2xl bg-[#faf7f0] p-3 ring-1 ring-[#d9d1c3] md:grid-cols-[1.4fr_repeat(4,minmax(0,0.7fr))_auto] md:items-end">
           <label className="sr-only" htmlFor="q">
             Address, BIN, or BBL
           </label>
