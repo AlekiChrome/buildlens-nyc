@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/site-header"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { BANDS, BOROUGHS, bandTone, formatDate, formatNumber } from "@/lib/format"
+import { BANDS, BOROUGHS, bandTone, formatDate, formatDollars, formatNumber } from "@/lib/format"
 import { JOB_TYPES } from "@/lib/labels"
 import { cleanQuery, queryBuildings, readSearchParams } from "@/lib/queries"
 import { extractReady, getStore } from "@/lib/store"
@@ -160,15 +160,24 @@ export default async function HomePage({
                         <span className="mt-0.5 block text-sm text-[#5e574c]">
                           {building.borough} · {building.nta}
                         </span>
-                        <span className="mt-1 block font-mono text-xs text-[#5e574c]">
-                          BIN {building.bin}
-                          {building.bbl ? ` · BBL ${building.bbl}` : ""}
+                        <span className="mt-1 flex flex-wrap gap-x-2 font-mono text-xs text-[#5e574c]">
+                          <span className="whitespace-nowrap">BIN {building.bin}</span>
+                          {building.bbl ? <span className="whitespace-nowrap">BBL {building.bbl}</span> : null}
                         </span>
                       </span>
                       <span className="shrink-0 text-right">
                         <Badge className={bandTone(building.riskBand)}>{building.riskTotal}</Badge>
-                        <span className="mt-1 block text-xs text-[#5e574c]">
-                          {building.openViolations} open · {building.permitRows} permits
+                        <span className="mt-1 block whitespace-nowrap text-xs text-[#5e574c]">
+                          {formatNumber(building.openViolations)} open {building.openViolations === 1 ? "violation" : "violations"}
+                        </span>
+                        {building.ecbOpen ? (
+                          <span className="block whitespace-nowrap text-xs font-medium text-[#8d3418]">
+                            {building.ecbOpen} open ECB
+                            {building.ecbBalanceDue ? ` · ${formatDollars(building.ecbBalanceDue)} due` : ""}
+                          </span>
+                        ) : null}
+                        <span className="block whitespace-nowrap text-xs text-[#5e574c]">
+                          {formatNumber(building.permitRows)} {building.permitRows === 1 ? "permit" : "permits"}
                         </span>
                       </span>
                     </Link>
