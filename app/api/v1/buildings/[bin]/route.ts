@@ -21,6 +21,7 @@ export async function GET(_request: Request, context: { params: Promise<{ bin: s
       permits: permits.slice(0, 100),
       violations: (store.violations[bin] || []).slice(0, 100),
       complaints: (store.complaints[bin] || []).slice(0, 100),
+      ecb: (store.ecb[bin] || []).slice(0, 100),
     },
     { headers: { "cache-control": "public, max-age=300" } }
   )

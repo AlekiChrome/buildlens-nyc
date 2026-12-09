@@ -112,6 +112,10 @@ export default function MethodPage() {
           <li>Nearby activity, up to 15. Other buildings&apos; permits within 200 meters in the last 12 months. Forty of those permits reach the cap. A building with no coordinates scores zero and the profile says so.</li>
         </ol>
         <p className="mt-3 text-sm text-[#5e574c]">
+          ECB / OATH summonses are shown on each profile but are not part of the signal or the model yet. They
+          stay display-only until a refresh shows whether they add information the open-violation count does not.
+        </p>
+        <p className="mt-3 text-sm text-[#5e574c]">
           High keywords are unsafe, collapse, structural, facade, stop work, immediately hazardous, imminent,
           deflect, and stability. Moderate keywords are work without a permit, elevator, boiler, occupancy,
           egress, and sprinkler. This is a reading aid. It is not the class DOB assigns.

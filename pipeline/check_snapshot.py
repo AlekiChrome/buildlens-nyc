@@ -16,7 +16,7 @@ from pathlib import Path
 
 # A count may shrink a little as the city cleans records, but not by more than this.
 MAX_DROP = 0.25
-CHECKED_COUNTS = ("buildings", "permitRows", "violations", "complaints")
+CHECKED_COUNTS = ("buildings", "permitRows", "violations", "complaints", "ecb")
 
 
 def load(path: str) -> dict:
@@ -32,7 +32,8 @@ def check(prev: dict, new: dict) -> list[str]:
         before = prev_counts.get(key)
         after = new_counts.get(key)
         if after is None:
-            problems.append(f"{key}: missing from the new snapshot")
+            if before is not None:
+                problems.append(f"{key}: missing from the new snapshot")
             continue
         if not before:
             continue

@@ -17,6 +17,11 @@ export function formatNumber(value: number) {
   return new Intl.NumberFormat("en-US").format(value)
 }
 
+export function formatDollars(value: number | null | undefined) {
+  if (value == null) return "n/a"
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value)
+}
+
 export function formatPercent(value: number | null | undefined, digits = 0) {
   if (value == null || Number.isNaN(value)) return "n/a"
   return `${(value * 100).toFixed(digits)}%`

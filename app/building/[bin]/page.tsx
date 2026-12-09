@@ -7,11 +7,11 @@ import { MissingExtract } from "@/components/missing-extract"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { Badge } from "@/components/ui/badge"
-import { bandTone, formatDate, formatPercent, humanToken, residentialLabel } from "@/lib/format"
+import { bandTone, formatDate, formatDollars, formatPercent, humanToken, residentialLabel } from "@/lib/format"
 import { complaintCategory, dispositionText, jobLabel, workLabel } from "@/lib/labels"
 import { cleanRadius, nearbyBuildings, RADIUS_CHOICES, windowCount } from "@/lib/queries"
 import { extractReady, getStore } from "@/lib/store"
-import type { Building, Complaint, Permit, Violation } from "@/lib/types"
+import type { Building, Complaint, EcbSummons, Permit, Violation } from "@/lib/types"
 
 export const dynamic = "force-dynamic"
 
@@ -84,6 +84,11 @@ export default async function BuildingPage({
   ]
   const openViolations = violations.filter((item) => item.open)
   const closedViolations = violations.filter((item) => !item.open)
+  const ecb = store.ecb[bin] || []
+  const ecbInSnapshot = store.meta.counts.ecb !== undefined
+  const openEcb = ecb.filter((item) => item.open)
+  const resolvedEcb = ecb.filter((item) => !item.open)
+  const ecbBalance = openEcb.reduce((sum, item) => sum + Math.max(item.balanceDue ?? 0, 0), 0)
 
   return (
     <>
@@ -294,6 +299,39 @@ export default async function BuildingPage({
         </section>
 
         <section className="mt-8">
+          <h2 className="font-heading text-3xl">ECB / OATH summonses</h2>
+          <p className="mt-1 max-w-3xl text-sm text-[#5e574c]">
+            Summonses DOB issued that OATH (formerly the Environmental Control Board) hears and decides. Issued
+            since 2021, plus older ones still active. They are shown here only and are not part of the delay
+            signal or the model. Joined on BIN, then borough-block-lot.
+            {store.meta.asOf.ecb ? ` Newest summons in this copy: ${formatDate(store.meta.asOf.ecb)}.` : ""}
+          </p>
+          {!ecbInSnapshot ? (
+            <p className="mt-3 text-sm text-[#5e574c]">
+              This snapshot was built before ECB summonses were added. They appear after the next data refresh.
+            </p>
+          ) : (
+            <>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <div className="rounded-xl bg-[#faf7f0] px-4 py-3 ring-1 ring-[#d9d1c3]">
+                  <p className="text-xs text-[#5e574c]">Open summonses</p>
+                  <p className="font-heading text-2xl">{openEcb.length}</p>
+                </div>
+                <div className="rounded-xl bg-[#faf7f0] px-4 py-3 ring-1 ring-[#d9d1c3]">
+                  <p className="text-xs text-[#5e574c]">Balance due on open summonses</p>
+                  <p className="font-heading text-2xl">{formatDollars(ecbBalance)}</p>
+                </div>
+              </div>
+              <EcbGroup title="Open" items={openEcb} empty="No open ECB summons joined to this building." />
+              <EcbGroup title="Resolved" items={resolvedEcb.slice(0, 12)} empty="No resolved ECB summonses since 2021 in the extract." />
+              {resolvedEcb.length > 12 ? (
+                <p className="mt-2 text-sm text-[#5e574c]">Showing 12 of {resolvedEcb.length} resolved summonses.</p>
+              ) : null}
+            </>
+          )}
+        </section>
+
+        <section className="mt-8">
           <h2 className="font-heading text-3xl">Complaints and inspections</h2>
           <p className="mt-1 max-w-3xl text-sm text-[#5e574c]">
             {matchSentence("complaints", building.match.complaints)} A complaint is an allegation. The
@@ -473,6 +511,52 @@ function ViolationGroup({ title, items, empty }: { title: string; items: Violati
                 {item.number ? ` · ${item.number}` : ""}
               </p>
               {item.summary ? <p className="mt-1">{item.summary}</p> : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+function EcbGroup({ title, items, empty }: { title: string; items: EcbSummons[]; empty: string }) {
+  return (
+    <div className="mt-4">
+      <h3 className="text-sm font-medium">
+        {title} · {items.length}
+      </h3>
+      {items.length === 0 ? (
+        <p className="mt-2 text-sm text-[#5e574c]">{empty}</p>
+      ) : (
+        <ul className="mt-2 space-y-2">
+          {items.slice(0, 20).map((item, index) => (
+            <li key={`${item.number}-${index}`} className="rounded-xl bg-[#faf7f0] px-3 py-2 text-sm ring-1 ring-[#e7e0d2]">
+              <p className="font-medium">
+                {formatDate(item.issued)} · {item.severityClass || "Class not listed"} · {item.type || "Type not listed"}
+              </p>
+              <p className="text-[#5e574c]">
+                {item.status}
+                {item.hearingStatus ? ` · Hearing ${humanToken(item.hearingStatus).toLowerCase()}` : ""}
+                {item.open && item.hearing ? ` · Hearing date ${formatDate(item.hearing)}` : ""}
+                {item.number ? ` · ${item.number}` : ""}
+              </p>
+              <p className="text-[#5e574c]">
+                Penalty {formatDollars(item.penalty)} · Paid {formatDollars(item.paid)} · Balance due {formatDollars(item.balanceDue)}
+              </p>
+              {item.infraction || item.law ? (
+                <p className="text-[#5e574c]">
+                  {item.infraction ? `Infraction ${item.infraction}` : ""}
+                  {item.infraction && item.law ? " · " : ""}
+                  {item.law}
+                </p>
+              ) : null}
+              {item.summary ? <p className="mt-1">{item.summary}</p> : null}
+              {item.dobViolation ? (
+                <p className="mt-1 text-xs text-[#5e574c]">
+                  Also issued as DOB violation {item.dobViolation}
+                  {item.linkedViolation ? ", listed under Violations." : "."}
+                </p>
+              ) : null}
             </li>
           ))}
         </ul>

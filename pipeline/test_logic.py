@@ -4,8 +4,11 @@ from datetime import date
 from pipeline.ingest import (
     add_months,
     delay_risk,
+    ecb_class,
+    ecb_open,
     fit_logistic,
     make_bbl,
+    money,
     norm_street,
     parse_date,
     predict,
@@ -35,6 +38,35 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(norm_street("WEST 42 STREET"), "W 42 ST")
         self.assertEqual(norm_street("1st Avenue"), "1ST AVE")
         self.assertEqual(norm_street("Broadway"), "BROADWAY")
+
+
+class EcbTests(unittest.TestCase):
+    def test_status(self):
+        self.assertTrue(ecb_open("ACTIVE"))
+        self.assertFalse(ecb_open("RESOLVE"))
+        self.assertIsNone(ecb_open(""))
+
+    def test_class(self):
+        self.assertEqual(ecb_class("CLASS - 2"), "Class 2")
+        self.assertEqual(ecb_class("CLASS-1"), "Class 1")
+        self.assertEqual(ecb_class("Non-Hazardous"), "Non-hazardous")
+        self.assertEqual(ecb_class(""), "")
+
+    def test_money(self):
+        self.assertEqual(money("2500"), 2500.0)
+        self.assertEqual(money("-1250"), -1250.0)
+        self.assertIsNone(money(""))
+
+
+class SnapshotCheckTests(unittest.TestCase):
+    def test_new_source_is_allowed(self):
+        from pipeline.check_snapshot import check
+
+        prev = {"counts": {"buildings": 10, "permitRows": 10, "violations": 10, "complaints": 10}, "asOf": {}}
+        new = {"counts": {"buildings": 10, "permitRows": 10, "violations": 10, "complaints": 10, "ecb": 5}, "asOf": {}}
+        self.assertEqual(check(prev, new), [])
+        dropped = {"counts": {**new["counts"], "ecb": 1}, "asOf": {}}
+        self.assertEqual(len(check(new, dropped)), 1)
 
 
 class RiskTests(unittest.TestCase):

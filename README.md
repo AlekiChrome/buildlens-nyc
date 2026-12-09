@@ -38,6 +38,7 @@ The drawings come from `docs/wireframes/generate.py`. To change one, edit the sc
 | DOB Violations | `3h2n-5cm9` | BIS violations issued since 2021, joined onto the study buildings |
 | DOB Safety Violations | `855j-jady` | Safety violations issued since 2021 |
 | DOB Complaints Received | `eabe-havv` | Complaints entered since 2019 |
+| DOB ECB Violations | `6bgk-3dad` | Summonses DOB issues that OATH (formerly ECB) decides: issued since 2021, plus older ones still active. Shown on profiles with balance due and hearing status. Not part of the delay signal or the model. |
 
 ZIP codes: 10001, 10013, 11101, 11201, 11211, 11222, 10454, 10301. Names such as Williamsburg are common names for those ZIPs. A building's neighborhood is the NTA on the permit.
 

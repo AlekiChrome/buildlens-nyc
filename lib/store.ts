@@ -5,6 +5,7 @@ import type {
   Analytics,
   Building,
   Complaint,
+  EcbSummons,
   Meta,
   Model,
   Permit,
@@ -20,6 +21,8 @@ export type Store = {
   permits: Record<string, Permit[]>
   violations: Record<string, Violation[]>
   complaints: Record<string, Complaint[]>
+  /** Empty when the snapshot was built before ECB summonses were added. */
+  ecb: Record<string, EcbSummons[]>
 }
 
 let cache: { mtime: number; store: Store } | null = null
@@ -27,6 +30,14 @@ let cache: { mtime: number; store: Store } | null = null
 function readJson<T>(name: string): T {
   const file = path.join(process.cwd(), "data", name)
   return JSON.parse(readFileSync(file, "utf8")) as T
+}
+
+function readOptionalJson<T>(name: string, fallback: T): T {
+  try {
+    return readJson<T>(name)
+  } catch {
+    return fallback
+  }
 }
 
 export function extractReady() {
@@ -52,6 +63,7 @@ export function getStore(): Store {
     permits: readJson<Record<string, Permit[]>>("permits.json"),
     violations: readJson<Record<string, Violation[]>>("violations.json"),
     complaints: readJson<Record<string, Complaint[]>>("complaints.json"),
+    ecb: readOptionalJson<Record<string, EcbSummons[]>>("ecb.json", {}),
   }
   cache = { mtime: stamp, store }
   return store

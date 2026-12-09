@@ -173,6 +173,12 @@ SOURCES = [
         "url": "https://data.cityofnewyork.us/Housing-Development/DOB-Complaints-Received/eabe-havv",
         "note": "Complaints from 311 and DOB staff. A complaint is an allegation, not a finding.",
     },
+    {
+        "id": "6bgk-3dad",
+        "name": "DOB ECB Violations",
+        "url": "https://data.cityofnewyork.us/Housing-Development/DOB-ECB-Violations/6bgk-3dad",
+        "note": "Summonses DOB issues that OATH (formerly ECB) adjudicates. Issued since 2021, plus older ones still active. Shown on profiles only: they are not part of the delay signal or the model.",
+    },
 ]
 
 
@@ -458,6 +464,34 @@ def safety_open(status: str) -> bool | None:
     if any(word in text for word in ("CLOSE", "DISMISS", "RESOLV", "RESCIND")):
         return False
     return None
+
+
+def ecb_open(status: str) -> bool | None:
+    """ECB status is ACTIVE until the summons is resolved."""
+    value = (status or "").strip().upper()
+    if value == "ACTIVE":
+        return True
+    if value.startswith("RESOLVE"):
+        return False
+    return None
+
+
+def ecb_class(value: str) -> str:
+    """'CLASS - 2' becomes 'Class 2'. Older rows say Hazardous or Non-Hazardous."""
+    text = (value or "").strip()
+    match = re.match(r"(?i)class\s*-?\s*(\d)", text)
+    if match:
+        return f"Class {match.group(1)}"
+    if not text:
+        return ""
+    return text[:1].upper() + text[1:].lower()
+
+
+def money(value: str) -> float | None:
+    try:
+        return round(float(value), 2)
+    except (TypeError, ValueError):
+        return None
 
 
 def severity(is_open: bool | None, text: str, category: str) -> str:
@@ -790,6 +824,31 @@ BIS_SELECT = ",".join(
         "street",
     ]
 )
+# Respondent names and addresses are left out, as owner names are on permits.
+ECB_SELECT = ",".join(
+    [
+        "ecb_violation_number",
+        "ecb_violation_status",
+        "dob_violation_number",
+        "bin",
+        "boro",
+        "block",
+        "lot",
+        "issue_date",
+        "hearing_date",
+        "severity",
+        "violation_type",
+        "violation_description",
+        "penality_imposed",
+        "amount_paid",
+        "balance_due",
+        "infraction_code1",
+        "section_law_description1",
+        "hearing_status",
+        "certification_status",
+    ]
+)
+
 SAFETY_SELECT = ",".join(
     [
         "bin",
@@ -945,6 +1004,32 @@ def download() -> dict:
         print(f"  borough {code}: {len(rows)}", flush=True)
         bis.extend(rows)
 
+    print("downloading ECB summonses by borough…", flush=True)
+    ecb = []
+    for code in "12345":
+        def where_ecb(range_start: date, range_end: date, code=code):
+            return (
+                f"boro='{code}' AND issue_date >= '{range_start.strftime('%Y%m%d')}' "
+                f"AND issue_date < '{range_end.strftime('%Y%m%d')}'"
+            )
+
+        older_active = (
+            f"boro='{code}' AND ecb_violation_status='ACTIVE' "
+            f"AND issue_date < '{start.strftime('%Y%m%d')}'"
+        )
+        try:
+            rows = fetch_stepped("6bgk-3dad", ECB_SELECT, where_ecb, start, WINDOW_END, 184)
+            try:
+                rows.extend(fetch_where("6bgk-3dad", ECB_SELECT, older_active))
+            except (SplitNeeded, ServerBusy):
+                rows.extend(fetch_offset("6bgk-3dad", ECB_SELECT, older_active))
+        except (ServerBusy, RuntimeError, TimeoutError, urllib.error.URLError) as error:
+            notes.append(f"ECB summonses for borough {code} stopped: {error}")
+            print(f"  ECB borough {code} stopped: {error}", flush=True)
+            break
+        print(f"  borough {code}: {len(rows)}", flush=True)
+        ecb.extend(rows)
+
     print("downloading complaints…", flush=True)
     complaints = []
     year = 2019
@@ -1014,6 +1099,7 @@ def download() -> dict:
         "safety": safety,
         "bis": bis,
         "complaints": complaints,
+        "ecb": ecb,
         "notes": notes,
     }
 
@@ -1187,6 +1273,7 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
     match_counts = {
         "violations": {"bin": 0, "bbl": 0, "address": 0, "unmatched": 0},
         "complaints": {"bin": 0, "bbl": 0, "address": 0, "unmatched": 0},
+        "ecb": {"bin": 0, "bbl": 0, "address": 0, "unmatched": 0},
     }
     violations_by_bin: dict[str, list] = defaultdict(list)
     seen_violations: set[tuple] = set()
@@ -1275,6 +1362,57 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
             kept.append(item)
         violations_by_bin[bin_] = kept
 
+    # ECB summonses: issued since 2021, or older and still active. They carry no
+    # property ZIP, so they join on BIN, then on borough-block-lot.
+    ecb_by_bin: dict[str, list] = defaultdict(list)
+    seen_ecb: set[str] = set()
+    for row in raw.get("ecb", []):
+        number = sval(row, "ecb_violation_number")
+        if number and number in seen_ecb:
+            continue
+        issued = parse_date(sval(row, "issue_date"))
+        opened = ecb_open(sval(row, "ecb_violation_status"))
+        if not opened and (issued is None or issued < date(2021, 1, 1)):
+            continue
+        resolved = resolve(
+            sval(row, "bin"),
+            make_bbl(sval(row, "boro"), sval(row, "block"), sval(row, "lot")),
+            "",
+            "",
+            "",
+        )
+        if not resolved:
+            match_counts["ecb"]["unmatched"] += 1
+            continue
+        bin_, method = resolved
+        if number:
+            seen_ecb.add(number)
+        dob_number = sval(row, "dob_violation_number")
+        linked = any(item["number"] == dob_number for item in violations_by_bin.get(bin_, [])) if dob_number else False
+        ecb_by_bin[bin_].append(
+            {
+                "number": number,
+                "issued": issued,
+                "hearing": parse_date(sval(row, "hearing_date")),
+                "status": "Active" if opened else ("Resolved" if opened is False else "Unspecified"),
+                "open": opened is True,
+                "severityClass": ecb_class(sval(row, "severity")),
+                "type": clean_text(sval(row, "violation_type"), 60),
+                "hearingStatus": clean_text(sval(row, "hearing_status"), 60),
+                "certificationStatus": clean_text(sval(row, "certification_status"), 60),
+                "penalty": money(sval(row, "penality_imposed")),
+                "paid": money(sval(row, "amount_paid")),
+                "balanceDue": money(sval(row, "balance_due")),
+                "infraction": sval(row, "infraction_code1"),
+                "law": clean_text(sval(row, "section_law_description1"), 160),
+                "summary": clean_text(sval(row, "violation_description")),
+                "dobViolation": dob_number,
+                "linkedViolation": linked,
+                "match": method,
+            }
+        )
+        match_counts["ecb"][method] += 1
+
     complaints_by_bin: dict[str, list] = defaultdict(list)
     seen_complaints: set[str] = set()
     for row in raw["complaints"]:
@@ -1326,6 +1464,7 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
     violation_as_of = max_date(
         [item["issued"] for rows in violations_by_bin.values() for item in rows]
     )
+    ecb_as_of = max_date([item["issued"] for rows in ecb_by_bin.values() for item in rows])
 
     # Nearby permits: other buildings' issuances in the past 12 months, within 200m.
     cell = 0.004
@@ -1724,6 +1863,13 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
             "match": item["match"],
         }
 
+    def export_ecb(item: dict) -> dict:
+        return {
+            **{key: value for key, value in item.items() if key not in ("issued", "hearing")},
+            "issued": iso(item["issued"]),
+            "hearing": iso(item["hearing"]),
+        }
+
     def export_complaint(item: dict) -> dict:
         return {
             "number": item["number"],
@@ -1741,6 +1887,7 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
     permit_out: dict[str, list] = {}
     violation_out: dict[str, list] = {}
     complaint_out: dict[str, list] = {}
+    ecb_out: dict[str, list] = {}
     for building in ordered:
         violations = violations_by_bin.get(building["bin"], [])
         complaints = complaints_by_bin.get(building["bin"], [])
@@ -1782,6 +1929,15 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
                 "openViolations": sum(1 for item in violations if item["open"]),
                 "complaints": len(complaints),
                 "complaintsOpen": sum(1 for item in complaints if item["open"]),
+                "ecbOpen": sum(1 for item in ecb_by_bin.get(building["bin"], []) if item["open"]),
+                "ecbBalanceDue": round(
+                    sum(
+                        item["balanceDue"]
+                        for item in ecb_by_bin.get(building["bin"], [])
+                        if item["open"] and item["balanceDue"] and item["balanceDue"] > 0
+                    ),
+                    2,
+                ),
                 "lastIssued": iso(max(issued_dates) if issued_dates else None),
                 "riskTotal": building["risk"]["total"],
                 "riskBand": building["risk"]["band"],
@@ -1812,6 +1968,16 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
                 violations, key=lambda item: item["issued"] or date.min, reverse=True
             )
         ]
+        ecb_rows = ecb_by_bin.get(building["bin"], [])
+        if ecb_rows:
+            ecb_out[building["bin"]] = [
+                export_ecb(item)
+                for item in sorted(
+                    ecb_rows,
+                    key=lambda item: (item["open"], item["issued"] or date.min),
+                    reverse=True,
+                )
+            ]
         complaint_out[building["bin"]] = [
             export_complaint(item)
             for item in sorted(
@@ -1834,6 +2000,7 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
             "permits": iso(permit_as_of),
             "violations": iso(violation_as_of),
             "complaints": iso(complaint_as_of),
+            "ecb": iso(ecb_as_of),
         },
         "counts": {
             "buildings": len(summaries),
@@ -1841,6 +2008,8 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
             "violations": sum(len(rows) for rows in violation_out.values()),
             "complaints": sum(len(rows) for rows in complaint_out.values()),
             "openViolations": sum(item["openViolations"] for item in summaries),
+            "ecb": sum(len(rows) for rows in ecb_out.values()),
+            "ecbOpen": sum(item["ecbOpen"] for item in summaries),
         },
         "match": match_counts,
         "quality": quality,
@@ -1856,6 +2025,7 @@ def transform(raw: dict, start: date, window_reason: str) -> None:
     write_json("permits.json", permit_out)
     write_json("violations.json", violation_out)
     write_json("complaints.json", complaint_out)
+    write_json("ecb.json", ecb_out)
     write_json("analytics.json", analytics)
     write_json("model.json", model)
     write_json("meta.json", meta)

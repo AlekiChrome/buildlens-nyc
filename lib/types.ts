@@ -52,6 +52,9 @@ export type Building = {
   openViolations: number
   complaints: number
   complaintsOpen: number
+  /** Missing in snapshots built before ECB summonses were added. */
+  ecbOpen?: number
+  ecbBalanceDue?: number
   lastIssued: string | null
   riskTotal: number
   riskBand: "Quiet" | "Watch" | "Elevated" | "High" | string
@@ -105,6 +108,27 @@ export type Violation = {
   match: "bin" | "bbl" | "address"
 }
 
+export type EcbSummons = {
+  number: string
+  issued: string | null
+  hearing: string | null
+  status: "Active" | "Resolved" | "Unspecified"
+  open: boolean
+  severityClass: string
+  type: string
+  hearingStatus: string
+  certificationStatus: string
+  penalty: number | null
+  paid: number | null
+  balanceDue: number | null
+  infraction: string
+  law: string
+  summary: string
+  dobViolation: string
+  linkedViolation: boolean
+  match: "bin" | "bbl" | "address"
+}
+
 export type Complaint = {
   number: string
   status: string
@@ -123,13 +147,15 @@ export type Meta = {
   windowEnd: string
   windowReason: string
   zips: { zip: string; label: string }[]
-  asOf: { permits: string | null; violations: string | null; complaints: string | null }
+  asOf: { permits: string | null; violations: string | null; complaints: string | null; ecb?: string | null }
   counts: {
     buildings: number
     permitRows: number
     violations: number
     complaints: number
     openViolations: number
+    ecb?: number
+    ecbOpen?: number
   }
   match: {
     violations: { bin: number; bbl: number; address: number; unmatched: number }
