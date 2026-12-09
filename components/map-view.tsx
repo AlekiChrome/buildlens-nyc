@@ -18,6 +18,15 @@ export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBi
     let map: MlMap | null = null
     let cancelled = false
     const popups: Popup[] = []
+    let resizeObserver: ResizeObserver | null = null
+    // Framing waits until the map has a real size: it can start hidden behind the phone List/Map switch.
+    let frame: (() => void) | null = null
+    let framed = false
+    const frameWhenVisible = () => {
+      if (framed || !frame || !ref.current || ref.current.clientWidth === 0) return
+      framed = true
+      frame()
+    }
 
     ;(async () => {
       const maplibregl = await import("maplibre-gl")
@@ -30,6 +39,12 @@ export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBi
         zoom: 11,
       })
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right")
+      // The map can start hidden (the phone List/Map switch); redraw when its box changes size.
+      resizeObserver = new ResizeObserver(() => {
+        map?.resize()
+        frameWhenVisible()
+      })
+      resizeObserver.observe(ref.current)
 
       map.on("load", () => {
         if (!map) return
@@ -148,20 +163,22 @@ export function MapView({ points, focusBin = "" }: { points: MapPoint[]; focusBi
           // St. George sits far southwest of the other study ZIPs, and fitting it in
           // pulls most of New Jersey into view. Frame the rest of the city first; the
           // Staten Island cluster is one zoom out, and a Staten Island filter frames it alone.
-          const framed = focusBin
+          const inView = focusBin
             ? points
             : points.some((point) => point.borough !== "Staten Island")
               ? points.filter((point) => point.borough !== "Staten Island")
               : points
           const bounds = new maplibregl.LngLatBounds()
-          for (const point of framed) bounds.extend([point.lng, point.lat])
-          map.fitBounds(bounds, { padding: 40, maxZoom: focusBin ? 15 : 13, duration: 0 })
+          for (const point of inView) bounds.extend([point.lng, point.lat])
+          frame = () => map?.fitBounds(bounds, { padding: 40, maxZoom: focusBin ? 15 : 13, duration: 0 })
+          frameWhenVisible()
         }
       })
     })()
 
     return () => {
       cancelled = true
+      resizeObserver?.disconnect()
       for (const popup of popups) popup.remove()
       map?.remove()
     }
