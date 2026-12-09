@@ -594,7 +594,12 @@ def request_json(dataset: str, params: dict) -> list:
     delay = 2.0
     last_error = "unknown"
     for attempt in range(8):
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+        headers = {"User-Agent": UA, "Accept": "application/json"}
+        token = os.environ.get("SODA_APP_TOKEN", "").strip()
+        if token:
+            # An app token gets a higher rate limit than anonymous requests.
+            headers["X-App-Token"] = token
+        req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=45) as response:
                 body = response.read()

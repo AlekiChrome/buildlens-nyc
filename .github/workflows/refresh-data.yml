@@ -1,0 +1,56 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # about 4:17 AM New York time (UTC-5)
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Keep the last published snapshot for comparison
+        run: cp data/meta.json "$RUNNER_TEMP/prev-meta.json"
+
+      - name: Download fresh data from NYC Open Data
+        run: python3 pipeline/ingest.py
+        env:
+          REFRESH: "1"
+          SODA_APP_TOKEN: ${{ secrets.SODA_APP_TOKEN }}
+
+      - name: Run tests
+        run: npm ci && npm test
+
+      - name: Check the new snapshot before publishing
+        run: python3 pipeline/check_snapshot.py "$RUNNER_TEMP/prev-meta.json" data/meta.json
+
+      - name: Commit and push if the data changed
+        run: |
+          git config user.name "buildlens-bot"
+          git config user.email "buildlens-bot@users.noreply.github.com"
+          git add data/*.json
+          if git diff --cached --quiet; then
+            echo "No data changes today."
+          else
+            git commit -m "Refresh NYC DOB data snapshot"
+            git push
+          fi
