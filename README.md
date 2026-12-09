@@ -9,23 +9,23 @@ The signal and the model are correlations in this extract. They are not a findin
 
 ## Screens
 
-Lo-fi wireframes of the four pages. They show layout and content, not final styling. Blue numbered notes explain what each part does.
+Lo-fi wireframes of the four pages. They show layout and content, not final styling. Blue numbered notes explain what each part does. Click a drawing for the full size.
 
 **Explore** (`/`): search, filters, a ranked list, and the map side by side.
 
-![Explore page wireframe](docs/wireframes/explore.svg)
+<a href="docs/wireframes/explore.svg"><img src="docs/wireframes/explore.svg" alt="Explore page wireframe" width="600"></a>
 
 **Building profile** (`/building/:bin`): the delay signal and the model reading, how the building compares with its neighborhood, then the full record.
 
-![Building profile wireframe](docs/wireframes/building.svg)
+<a href="docs/wireframes/building.svg"><img src="docs/wireframes/building.svg" alt="Building profile wireframe" width="600"></a>
 
 **Analytics** (`/analytics`): the study area as a whole.
 
-![Analytics page wireframe](docs/wireframes/analytics.svg)
+<a href="docs/wireframes/analytics.svg"><img src="docs/wireframes/analytics.svg" alt="Analytics page wireframe" width="600"></a>
 
 **Method** (`/method`): how a record becomes a score, written out.
 
-![Method page wireframe](docs/wireframes/method.svg)
+<a href="docs/wireframes/method.svg"><img src="docs/wireframes/method.svg" alt="Method page wireframe" width="600"></a>
 
 The drawings come from `docs/wireframes/generate.py`. To change one, edit the script and run `python3 docs/wireframes/generate.py docs/wireframes`.
 
